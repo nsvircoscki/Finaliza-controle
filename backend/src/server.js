@@ -1,12 +1,11 @@
 import express from "express";
 import cors from "cors";
-import dotenv from "dotenv";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import osRoutes from "./routes/osRoutes.js";
 import { criarTabela } from "./controllers/osController.js";
-
-dotenv.config();
+// Importar db.js (via osController) já carrega o .env com caminho absoluto,
+// então process.env.PORT abaixo já está disponível nesse ponto.
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PASTA_FRONTEND = path.join(__dirname, "../../frontend/dist");
