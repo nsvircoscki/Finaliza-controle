@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { listar, buscarPorId, criar, atualizar, atualizarStatus, STATUS_OPCOES } from "../controllers/osController.js";
+import { listar, buscarPorId, criar, atualizar, atualizarStatus, excluir, STATUS_OPCOES } from "../controllers/osController.js";
 
 const router = Router();
 
@@ -9,5 +9,6 @@ router.get("/:id", buscarPorId);
 router.post("/", criar);
 router.put("/:id", atualizar);
 router.patch("/:id/status", atualizarStatus);
+router.delete("/:id", excluir);
 
 export default router;

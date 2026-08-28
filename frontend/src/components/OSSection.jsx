@@ -1,4 +1,4 @@
-import { IconeCaixaVazia, IconeCheck } from "../icons";
+import { IconeCaixaVazia, IconeCheck, IconeLixeira } from "../icons";
 
 const CLASSE_POR_STATUS = {
   "Aberta": "status-aberta",
@@ -14,7 +14,7 @@ function formatarMoeda(valor) {
   return "R$ " + Number(valor).toLocaleString("pt-BR", { minimumFractionDigits: 2 });
 }
 
-export function OSSection({ titulo, resultados, carregando, onEditar, onConcluir }) {
+export function OSSection({ titulo, resultados, carregando, onEditar, onConcluir, onExcluir }) {
   return (
     <section className="secao">
       <div className="secao-cabecalho">
@@ -37,13 +37,13 @@ export function OSSection({ titulo, resultados, carregando, onEditar, onConcluir
                 <th>Status</th>
                 <th className="valor">Valor Total</th>
                 <th className="valor">Sinal Pago</th>
-                {onConcluir && <th></th>}
+                <th></th>
               </tr>
             </thead>
             <tbody>
               {resultados.length === 0 && (
                 <tr>
-                  <td colSpan={onConcluir ? 9 : 8} className="vazio">
+                  <td colSpan={9} className="vazio">
                     <div className="vazio-conteudo">
                       <IconeCaixaVazia />
                       <span>Nenhuma ordem de serviço aqui.</span>
@@ -61,19 +61,33 @@ export function OSSection({ titulo, resultados, carregando, onEditar, onConcluir
                   <td><span className={`status ${classeStatus(os.status)}`}>{os.status}</span></td>
                   <td className="valor">{formatarMoeda(os.valor_total)}</td>
                   <td className="valor">{formatarMoeda(os.sinal_pago)}</td>
-                  {onConcluir && (
-                    <td>
+                  <td>
+                    <div className="acoes-linha">
+                      {onConcluir && (
+                        <button
+                          className="btn btn-concluir"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onConcluir(os.id);
+                          }}
+                        >
+                          <IconeCheck width={14} height={14} /> Concluir
+                        </button>
+                      )}
                       <button
-                        className="btn btn-concluir"
+                        className="btn-icone btn-icone-perigo"
+                        title="Excluir"
                         onClick={(e) => {
                           e.stopPropagation();
-                          onConcluir(os.id);
+                          if (window.confirm(`Excluir a OS #${os.id} de ${os.cliente}? Essa ação não pode ser desfeita.`)) {
+                            onExcluir(os.id);
+                          }
                         }}
                       >
-                        <IconeCheck width={14} height={14} /> Concluir
+                        <IconeLixeira width={14} height={14} />
                       </button>
-                    </td>
-                  )}
+                    </div>
+                  </td>
                 </tr>
               ))}
             </tbody>

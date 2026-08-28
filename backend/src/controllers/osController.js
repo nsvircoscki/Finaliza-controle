@@ -87,6 +87,18 @@ export async function criar(req, res) {
   }
 }
 
+export async function excluir(req, res) {
+  const { id } = req.params;
+
+  const resultado = await pool.query("DELETE FROM ordens_servico WHERE id = $1 RETURNING id", [id]);
+
+  if (resultado.rows.length === 0) {
+    return res.status(404).json({ erro: "Ordem de serviço não encontrada." });
+  }
+
+  res.status(204).end();
+}
+
 export async function atualizarStatus(req, res) {
   const { id } = req.params;
   const { status } = req.body;

@@ -58,6 +58,11 @@ export default function App() {
     carregarLista();
   }
 
+  async function excluirRegistro(id) {
+    await osService.excluir(id);
+    carregarLista();
+  }
+
   function aoGerarRelatorio(tipo) {
     if (tipo === "abertas") gerarRelatorio("abertas", abertas);
     else if (tipo === "concluidas") gerarRelatorio("concluidas", concluidas);
@@ -86,6 +91,7 @@ export default function App() {
             carregando={carregando}
             onEditar={abrirEdicao}
             onConcluir={concluirRapido}
+            onExcluir={excluirRegistro}
           />
         ) : (
           <OSSection
@@ -93,6 +99,7 @@ export default function App() {
             resultados={concluidas}
             carregando={carregando}
             onEditar={abrirEdicao}
+            onExcluir={excluirRegistro}
           />
         )}
       </div>

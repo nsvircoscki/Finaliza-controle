@@ -439,6 +439,33 @@ input:disabled {
   color: #FFFFFF;
 }
 
+.acoes-linha {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.btn-icone {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--cor-borda);
+  background: var(--cor-superficie);
+  color: var(--cor-texto-suave);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.btn-icone-perigo:hover {
+  background: var(--cor-perigo-bg);
+  border-color: var(--cor-perigo);
+  color: var(--cor-perigo);
+}
+
 /* ---------- Modal ---------- */
 
 .overlay {

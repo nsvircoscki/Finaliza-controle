@@ -51,4 +51,12 @@ export const osService = {
     const resposta = await fetch(`${BASE_URL}/status-opcoes`);
     return tratarResposta(resposta);
   },
+
+  async excluir(id) {
+    const resposta = await fetch(`${BASE_URL}/${id}`, { method: "DELETE" });
+    if (!resposta.ok) {
+      const dados = await resposta.json().catch(() => ({}));
+      throw new Error(dados.erro || "Erro ao excluir.");
+    }
+  },
 };
