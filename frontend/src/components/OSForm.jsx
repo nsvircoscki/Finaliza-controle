@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import { osService } from "../services/osService";
+import { IconeAlerta } from "../icons";
 
 const VAZIO = {
   numero: "",
   cliente: "",
   contato: "",
   movel_desejado: "",
-  vendedor: "",
+  tecido_f: "",
+  tecido_t: "",
   status: "Aberta",
   valor_total: "",
   sinal_pago: "",
@@ -26,7 +28,8 @@ export function OSForm({ id, statusOpcoes, onFechar, onSalvar }) {
           cliente: os.cliente || "",
           contato: os.contato || "",
           movel_desejado: os.movel_desejado || "",
-          vendedor: os.vendedor || "",
+          tecido_f: os.tecido_f || "",
+          tecido_t: os.tecido_t || "",
           status: os.status,
           valor_total: os.valor_total ?? "",
           sinal_pago: os.sinal_pago ?? "",
@@ -78,7 +81,7 @@ export function OSForm({ id, statusOpcoes, onFechar, onSalvar }) {
       <div className="modal" onClick={(e) => e.stopPropagation()}>
         <h2>{id ? `Editar OS #${id}` : "Nova Ordem de Serviço"}</h2>
 
-        {erro && <div className="alerta">{erro}</div>}
+        {erro && <div className="alerta"><IconeAlerta width={16} height={16} /> {erro}</div>}
 
         <form onSubmit={salvar}>
           <div className="campo">
@@ -121,12 +124,25 @@ export function OSForm({ id, statusOpcoes, onFechar, onSalvar }) {
           </div>
 
           <div className="campo">
-            <label>Vendedor responsável</label>
-            <input
-              type="text"
-              value={valores.vendedor}
-              onChange={(e) => atualizarCampo("vendedor", e.target.value)}
-            />
+            <label>Tipo de tecido</label>
+            <div className="linha-dupla">
+              <div className="campo">
+                <label>F</label>
+                <input
+                  type="text"
+                  value={valores.tecido_f}
+                  onChange={(e) => atualizarCampo("tecido_f", e.target.value)}
+                />
+              </div>
+              <div className="campo">
+                <label>T</label>
+                <input
+                  type="text"
+                  value={valores.tecido_t}
+                  onChange={(e) => atualizarCampo("tecido_t", e.target.value)}
+                />
+              </div>
+            </div>
           </div>
 
           <div className="campo">

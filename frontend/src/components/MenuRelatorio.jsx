@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
+import { IconeRelatorio, IconeLista, IconeRelogio, IconeCheck } from "../icons";
 
 const OPCOES = [
-  { tipo: "todos", rotulo: "Relatório geral (tudo)" },
-  { tipo: "abertas", rotulo: "Somente em aberto" },
-  { tipo: "concluidas", rotulo: "Somente concluídas" },
+  { tipo: "todos", rotulo: "Relatório geral (tudo)", Icone: IconeLista },
+  { tipo: "abertas", rotulo: "Somente em aberto", Icone: IconeRelogio },
+  { tipo: "concluidas", rotulo: "Somente concluídas", Icone: IconeCheck },
 ];
 
 export function MenuRelatorio({ onGerar }) {
@@ -23,19 +24,19 @@ export function MenuRelatorio({ onGerar }) {
   return (
     <div className="menu-relatorio" ref={ref}>
       <button className="btn btn-secundario" onClick={() => setAberto((valor) => !valor)}>
-        Relatório ▾
+        <IconeRelatorio /> Relatório
       </button>
       {aberto && (
         <div className="menu-relatorio-lista">
-          {OPCOES.map((opcao) => (
+          {OPCOES.map(({ tipo, rotulo, Icone }) => (
             <button
-              key={opcao.tipo}
+              key={tipo}
               onClick={() => {
-                onGerar(opcao.tipo);
+                onGerar(tipo);
                 setAberto(false);
               }}
             >
-              {opcao.rotulo}
+              <Icone /> {rotulo}
             </button>
           ))}
         </div>

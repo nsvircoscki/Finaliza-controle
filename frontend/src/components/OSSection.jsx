@@ -1,3 +1,5 @@
+import { IconeCaixaVazia, IconeCheck } from "../icons";
+
 const CLASSE_POR_STATUS = {
   "Aberta": "status-aberta",
   "Concluída": "status-concluida",
@@ -30,17 +32,23 @@ export function OSSection({ titulo, resultados, carregando, onEditar, onConcluir
                 <th>Nº</th>
                 <th>Cliente</th>
                 <th>Móvel</th>
-                <th>Vendedor</th>
+                <th>Tecido F</th>
+                <th>Tecido T</th>
                 <th>Status</th>
-                <th>Valor Total</th>
-                <th>Sinal Pago</th>
+                <th className="valor">Valor Total</th>
+                <th className="valor">Sinal Pago</th>
                 {onConcluir && <th></th>}
               </tr>
             </thead>
             <tbody>
               {resultados.length === 0 && (
                 <tr>
-                  <td colSpan={onConcluir ? 8 : 7} className="vazio">Nenhuma ordem de serviço aqui.</td>
+                  <td colSpan={onConcluir ? 9 : 8} className="vazio">
+                    <div className="vazio-conteudo">
+                      <IconeCaixaVazia />
+                      <span>Nenhuma ordem de serviço aqui.</span>
+                    </div>
+                  </td>
                 </tr>
               )}
               {resultados.map((os) => (
@@ -48,10 +56,11 @@ export function OSSection({ titulo, resultados, carregando, onEditar, onConcluir
                   <td>#{os.id}</td>
                   <td>{os.cliente}</td>
                   <td>{os.movel_desejado}</td>
-                  <td>{os.vendedor}</td>
+                  <td>{os.tecido_f}</td>
+                  <td>{os.tecido_t}</td>
                   <td><span className={`status ${classeStatus(os.status)}`}>{os.status}</span></td>
-                  <td>{formatarMoeda(os.valor_total)}</td>
-                  <td>{formatarMoeda(os.sinal_pago)}</td>
+                  <td className="valor">{formatarMoeda(os.valor_total)}</td>
+                  <td className="valor">{formatarMoeda(os.sinal_pago)}</td>
                   {onConcluir && (
                     <td>
                       <button
@@ -61,7 +70,7 @@ export function OSSection({ titulo, resultados, carregando, onEditar, onConcluir
                           onConcluir(os.id);
                         }}
                       >
-                        Concluir
+                        <IconeCheck width={14} height={14} /> Concluir
                       </button>
                     </td>
                   )}

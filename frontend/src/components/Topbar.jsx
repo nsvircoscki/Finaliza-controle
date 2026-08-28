@@ -1,12 +1,15 @@
 import { MenuRelatorio } from "./MenuRelatorio";
+import { IconeBusca, IconePlus } from "../icons";
 
 export function Topbar({ aba, setAba, contadorAbertas, contadorConcluidas, busca, setBusca, onNovo, onRelatorio }) {
   return (
     <div className="topbar">
       <div className="topbar-esquerda">
-        <div>
-          <h1>Finaliza</h1>
-          <span className="topbar-subtitulo">Controle de Ordens de Serviço</span>
+        <div className="marca">
+          <div>
+            <h1>Finaliza</h1>
+            <div className="topbar-subtitulo">Controle de Ordens de Serviço</div>
+          </div>
         </div>
 
         <div className="abas">
@@ -26,14 +29,19 @@ export function Topbar({ aba, setAba, contadorAbertas, contadorConcluidas, busca
       </div>
 
       <div className="busca-topbar">
-        <input
-          type="text"
-          placeholder="Buscar por número ou cliente"
-          value={busca}
-          onChange={(e) => setBusca(e.target.value)}
-        />
+        <div className="campo-busca">
+          <IconeBusca />
+          <input
+            type="text"
+            placeholder="Buscar por número ou cliente"
+            value={busca}
+            onChange={(e) => setBusca(e.target.value)}
+          />
+        </div>
         <MenuRelatorio onGerar={onRelatorio} />
-        <button className="btn btn-primario" onClick={onNovo}>+ Nova OS</button>
+        <button className="btn btn-primario" onClick={onNovo}>
+          <IconePlus /> Nova OS
+        </button>
       </div>
     </div>
   );

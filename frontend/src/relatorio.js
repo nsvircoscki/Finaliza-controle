@@ -16,7 +16,7 @@ const TITULOS = {
 
 function montarLinhas(dados) {
   if (dados.length === 0) {
-    return `<tr><td colspan="9" class="vazio">Nenhum registro encontrado.</td></tr>`;
+    return `<tr><td colspan="10" class="vazio">Nenhum registro encontrado.</td></tr>`;
   }
   return dados
     .map(
@@ -26,7 +26,8 @@ function montarLinhas(dados) {
         <td>${os.cliente || ""}</td>
         <td>${os.contato || "-"}</td>
         <td>${os.movel_desejado || "-"}</td>
-        <td>${os.vendedor || "-"}</td>
+        <td>${os.tecido_f || "-"}</td>
+        <td>${os.tecido_t || "-"}</td>
         <td>${os.status}</td>
         <td>${formatarMoeda(os.valor_total)}</td>
         <td>${formatarMoeda(os.sinal_pago)}</td>
@@ -69,7 +70,7 @@ export function gerarRelatorio(tipo, dados) {
 </head>
 <body>
   <button class="botao-imprimir" onclick="window.print()">Imprimir / Salvar PDF</button>
-  <h1>Fábrica de Móveis · ${TITULOS[tipo]}</h1>
+  <h1>Finaliza · ${TITULOS[tipo]}</h1>
   <div class="subtitulo">Gerado em ${geradoEm}</div>
   <div class="resumo">
     <div>Quantidade<b>${dados.length}</b></div>
@@ -79,7 +80,7 @@ export function gerarRelatorio(tipo, dados) {
   <table>
     <thead>
       <tr>
-        <th>Nº</th><th>Cliente</th><th>Contato</th><th>Móvel</th><th>Vendedor</th>
+        <th>Nº</th><th>Cliente</th><th>Contato</th><th>Móvel</th><th>Tecido F</th><th>Tecido T</th>
         <th>Status</th><th>Valor Total</th><th>Sinal Pago</th><th>Entrada</th>
       </tr>
     </thead>
